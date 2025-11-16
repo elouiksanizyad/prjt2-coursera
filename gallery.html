@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Accessible Interactive Photo Gallery</title>
+  <style>
+    :root {
+      --gap: 12px;
+      --thumb-size: 120px;
+      --large-height: 420px;
+      --border: 2px solid #ddd;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin: 18px;
+      line-height: 1.4;
+      color: #222;
+    }
+
+    header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    header p { margin: 0 0 18px; color: #444; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--gap);
+      max-width: 980px;
+    }
+
+    .display {
+      height: var(--large-height);
+      border-radius: 8px;
+      border: var(--border);
+      background-color: #f6f6f6;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: end;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+
+    .display .caption {
+      background: rgba(255,255,255,0.9);
+      padding: 8px 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      font-weight: 600;
+    }
+
+    .thumbs {
+      display: flex;
+      gap: var(--gap);
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    figure.thumb {
+      margin: 0;
+      width: var(--thumb-size);
+      cursor: pointer;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      outline: none;
+    }
+
+    figure.thumb:focus,
+    figure.thumb:hover {
+      border-color: #0077cc;
+      box-shadow: 0 2px 6px rgba(0,119,204,0.15);
+    }
+
+    figure.thumb img {
+      display: block;
+      width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
+
+    figure.thumb figcaption {
+      display: none;
+    }
+
+    footer {
+      margin-top: 16px;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    /* small-screen layout tweak */
+    @media (min-width: 760px) {
+      .gallery {
+        grid-template-columns: 1fr 320px;
+        align-items: start;
+      }
+
+      .display { grid-column: 1 / 2; }
+      .side { grid-column: 2 / 3; }
+      .thumbs { flex-direction: column; }
+      .thumb { width: 100%; max-width: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Accessible Interactive Photo Gallery</h1>
+    <p>Use mouse or keyboard (Tab + Enter/Space or arrow keys) to explore — this gallery adds tabindex via JavaScript for keyboard access.</p>
+  </header>
+
+  <main class="gallery" id="galleryRoot">
+    <!-- Large display area (background + caption). Starts with default text and no background -->
+    <div class="display" id="largeDisplay" role="img" aria-label="Gallery preview area" tabindex="-1" aria-live="polite" >
+      <div class="caption" id="largeCaption">Hover or focus a thumbnail to see details here.</div>
+    </div>
+
+    <!-- Thumbnails column -->
+    <aside class="side" aria-label="Thumbnails">
+      <div class="thumbs" id="thumbsContainer">
+        <!-- Each figure holds an img and data attributes for background source and alt text.
+             Note: tabindex will be added via JavaScript onload (not hardcoded here). -->
+        <figure class="thumb" data-full="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop" data-alt="Orange tabby cat resting on a blanket">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=400&auto=format&fit=crop" alt="Orange tabby cat resting on a blanket">
+          <figcaption>Orange tabby cat resting on a blanket</figcaption>
+        </figure>
+
+        <figure class="thumb" data-full="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=1200&auto=format&fit=crop" data-alt="Majestic mountain range at dawn">
+          <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=400&auto=format&fit=crop" alt="Majestic mountain range at dawn">
+          <figcaption>Majestic mountain range at dawn</figcaption>
+        </figure>
+
+        <figure class="thumb" data-full="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200&auto=format&fit=crop" data-alt="Close-up of vibrant yellow sunflower">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=400&auto=format&fit=crop" alt="Close-up of vibrant yellow sunflower">
+          <figcaption>Close-up of vibrant yellow sunflower</figcaption>
+        </figure>
+
+        <figure class="thumb" data-full="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" data-alt="Calm ocean waves at sunset">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=400&auto=format&fit=crop" alt="Calm ocean waves at sunset">
+          <figcaption>Calm ocean waves at sunset</figcaption>
+        </figure>
+
+        <figure class="thumb" data-full="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop" data-alt="Street scene with colorful buildings">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=400&auto=format&fit=crop" alt="Street scene with colorful buildings">
+          <figcaption>Street scene with colorful buildings</figcaption>
+        </figure>
+
+        <figure class="thumb" data-full="https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?q=80&w=1200&auto=format&fit=crop" data-alt="Hot air balloons over a valley">
+          <img src="https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?q=80&w=400&auto=format&fit=crop" alt="Hot air balloons over a valley">
+          <figcaption>Hot air balloons over a valley</figcaption>
+        </figure>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Validation checklist: run the W3C Markup Validator, WAVE, and aXe on this page. tabindex attributes are added dynamically via JavaScript.</p>
+  </footer>
+
+  <script>
+    // INITIAL CONFIGURATION
+    const ORIGINAL_CAPTION = "Hover or focus a thumbnail to see details here.";
+    const ORIGINAL_BACKGROUND = ""; // hardcoded empty URL when resetting the background (requirement)
+
+    // Helper: update the large display's background image and caption
+    function updateLargeDisplay(imageUrl, altText) {
+      const display = document.getElementById('largeDisplay');
+      const caption = document.getElementById('largeCaption');
+      display.style.backgroundImage = imageUrl ? `url("${imageUrl}")` : '';
+      caption.textContent = altText || '';
+    }
+
+    // Mouseover/focus handler that sets background + caption
+    function handleShow(evt) {
+      const target = evt.currentTarget;
+      const imageUrl = target.getAttribute('data-full');
+      const altText = target.getAttribute('data-alt');
+      console.log('[gallery] show triggered for:', altText, 'event:', evt.type);
+      updateLargeDisplay(imageUrl, altText);
+    }
+
+    // Mouseleave/blur handler that resets to the original (hardcoded) text and empty background
+    function handleHide(evt) {
+      console.log('[gallery] hide triggered, event:', evt.type);
+      updateLargeDisplay(ORIGINAL_BACKGROUND, ORIGINAL_CAPTION);
+    }
+
+    // Add tabindex attributes via JavaScript and hook up keyboard behaviors
+    function addTabIndicesAndListeners() {
+      const thumbs = document.querySelectorAll('.thumbs .thumb');
+      // Add tabindex dynamically (tabindex 0 so they are reachable in tab order)
+      thumbs.forEach((fig, index) => {
+        fig.setAttribute('tabindex', '0'); // added via JS (requirement)
+        fig.setAttribute('role', 'button'); // indicates interactive element
+        fig.setAttribute('aria-pressed', 'false');
+
+        // Mouse listeners
+        fig.addEventListener('mouseover', handleShow);
+        fig.addEventListener('mouseleave', handleHide);
+
+        // Focus/blur listeners for keyboard access
+        fig.addEventListener('focus', (e) => {
+          // When keyboard focus enters the thumb, show the image
+          handleShow(e);
+        });
+        fig.addEventListener('blur', (e) => {
+          // When focus leaves, reset (hardcoded)
+          handleHide(e);
+        });
+
+        // Optional: keyboard activation (Enter or Space show the same as focus does)
+        fig.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            // Toggle or show; here we show the image (same effect as focus)
+            handleShow(e);
+            // update aria-pressed briefly to note activation (not required)
+            fig.setAttribute('aria-pressed', 'true');
+            setTimeout(() => fig.setAttribute('aria-pressed', 'false'), 300);
+          }
+
+          // Optional: left/right arrow navigation between thumbnails
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next = thumbs[(index + 1) % thumbs.length];
+            next.focus();
+          }
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const prev = thumbs[(index - 1 + thumbs.length) % thumbs.length];
+            prev.focus();
+          }
+        });
+      });
+
+      console.log(`[gallery] added tabindex and event listeners to ${thumbs.length} thumbnails`);
+    }
+
+    // onload handler
+    function initGallery() {
+      console.log('[gallery] onload -> initGallery called');
+      // Set the initial caption and ensure empty background
+      updateLargeDisplay(ORIGINAL_BACKGROUND, ORIGINAL_CAPTION);
+
+      // Add tabindex and listeners
+      addTabIndicesAndListeners();
+
+      // Additional accessibility: focus ring will be visible when using keyboard
+      // No other actions required here, but you could restore focus to gallery if needed.
+    }
+
+    // Hook initGallery to window load
+    window.addEventListener('load', initGallery);
+  </script>
+</body>
+</html>
